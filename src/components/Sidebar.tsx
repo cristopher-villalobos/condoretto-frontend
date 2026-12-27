@@ -1,6 +1,7 @@
 import React from 'react';
 import { BookOpen, Store, User, Settings, Origami, FileText} from 'lucide-react';
 import type { NavTab } from '../types/education';
+import condoretto from 'C:\\Users\\Crist\\_PortafolioProjects\\Condoretto\\condoretto-mvp-gemini\\src\\assets\\condoretto-imgs\\condoretto-icon.png';
 
 interface SidebarProps {
   activeTab: NavTab;
@@ -22,11 +23,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab }) => {
     <aside className="hidden md:flex flex-col w-64 h-screen sticky top-0 border-r border-slate-200 bg-white px-4 py-6">
       {/* Brand / Logo */}
       <div className="flex items-center gap-3 px-3 mb-10">
-        <div className="p-2 bg-blue-600 rounded-xl text-white shadow-sm">
-          <Origami className="w-7 h-7" />
+        <div className="rounded-xs">
+          <img src={condoretto} className="w-11 h-11" />
         </div>
         <span className="text-2xl font-extrabold tracking-tight text-slate-800">
-          Condor<span className="text-blue-600">etto</span>
+          Condor<span className="text-blue-700">etto</span>
         </span>
       </div>
 

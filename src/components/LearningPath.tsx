@@ -17,6 +17,7 @@ interface LearningPathProps {
   onStartLevel: (level: Level) => void;
 }
 
+//Parte del codigo que obtiene el icono que se muestra en la lección
 const getLevelIcon = (icon: Level['icon'], status: Level['status']) => {
   if (status === 'completed') return <Check className="w-8 h-8 stroke-[3]" />;
   if (status === 'locked') return <Lock className="w-7 h-7" />;

@@ -9,14 +9,14 @@ export const INITIAL_USER_STATS: UserStats = {
   coins: 320,
   currentCourse: 'Clase B',
 };
-
+//Modificar bbdd de unidades
 export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
   'Clase B': [
     {
       id: 'unit-1',
       title: 'Unidad 1: Señalización y Normas Básicas',
       description: 'Domina las señales reglamentarias, preventivas e informativas.',
-      colorClass: 'bg-emerald-500',
+      colorClass: 'bg-blue-600',
       levels: [
         {
           id: 'l-1',
@@ -40,7 +40,7 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           description: 'Anticipa riesgos y mantén la distancia de seguridad.',
           status: 'active',
           xpReward: 75,
-          icon: 'shield',
+          icon: 'car',
         },
         {
           id: 'l-4',
@@ -60,6 +60,20 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
         },
       ],
     },
+    {
+      id: 'unit-2',
+      title: 'Unidad 2: Señalización y Normas Básicas',
+      description: 'Domina las señales reglamentarias, preventivas e informativas.',
+      colorClass: 'bg-emerald-500',
+      levels: [],
+    },
+    {
+      id: 'unit-3',
+      title: 'Unidad 3: Señalización y Normas Básicas',
+      description: 'Domina las señales reglamentarias, preventivas e informativas.',
+      colorClass: 'bg-emerald-500',
+      levels: [],
+    }
   ],
   'Clase C': [
     {
