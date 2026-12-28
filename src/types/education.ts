@@ -1,8 +1,14 @@
 export type LicenseClass = 'Clase B' | 'Clase C' | 'Clase A';
-
 export type NavTab = 'aprender' | 'tienda' | 'perfil' | 'ajustes' | 'unidad';
-
 export type LevelStatus = 'completed' | 'active' | 'locked';
+
+export interface Question {
+  id: string;
+  prompt: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+}
 
 export interface Level {
   id: string;
@@ -11,6 +17,7 @@ export interface Level {
   status: LevelStatus;
   xpReward: number;
   icon: 'sign' | 'car' | 'shield' | 'award' | 'traffic-light';
+  questions: Question[];
 }
 
 export interface Unit {
@@ -30,4 +37,11 @@ export interface UserStats {
   currentCourse: LicenseClass;
 }
 
-
+export interface LessonResult {
+  levelId: string;
+  xpEarned: number;
+  timeSeconds: number;
+  accuracy: number;
+  correctCount: number;
+  totalQuestions: number;
+}

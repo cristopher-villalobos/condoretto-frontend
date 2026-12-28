@@ -2,21 +2,21 @@
 import type { Unit, UserStats, LicenseClass } from '../types/education';
 
 export const INITIAL_USER_STATS: UserStats = {
-  lives: 2,
+  lives: 5,
   maxLives: 5,
   streak: 12,
   xp: 1450,
   coins: 320,
   currentCourse: 'Clase B',
 };
-//Modificar bbdd de unidades
+
 export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
   'Clase B': [
     {
       id: 'unit-1',
       title: 'Unidad 1: Señalización y Normas Básicas',
       description: 'Domina las señales reglamentarias, preventivas e informativas.',
-      colorClass: 'bg-blue-600',
+      colorClass: 'bg-emerald-500',
       levels: [
         {
           id: 'l-1',
@@ -25,6 +25,26 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           status: 'completed',
           xpReward: 50,
           icon: 'sign',
+          questions: [
+            {
+              id: 'q1',
+              prompt: '¿Qué debes hacer frente a una señal de PARE?',
+              options: [
+                'Reducir la velocidad y seguir si no vienen autos.',
+                'Detener completamente el vehículo y ceder el paso.',
+                'Tocar la bocina y avanzar con precaución.',
+              ],
+              correctIndex: 1,
+              explanation: 'La señal de PARE exige detención total de las ruedas antes de la línea de detención.',
+            },
+            {
+              id: 'q2',
+              prompt: '¿Cuál es el límite de velocidad en zona urbana en Chile (si no hay otra señal)?',
+              options: ['50 km/h', '60 km/h', '80 km/h'],
+              correctIndex: 0,
+              explanation: 'En zonas urbanas, la velocidad máxima permitida para vehículos livianos es de 50 km/h.',
+            },
+          ],
         },
         {
           id: 'l-2',
@@ -33,6 +53,19 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           status: 'completed',
           xpReward: 50,
           icon: 'traffic-light',
+          questions: [
+            {
+              id: 'q3',
+              prompt: '¿Qué indica la luz amarilla fija del semáforo?',
+              options: [
+                'Acelerar para alcanzar a cruzar.',
+                'Prevención: indica que el paso cambiará a rojo y debes detenerte si es seguro.',
+                'Que tienes preferencia total sobre los peatones.',
+              ],
+              correctIndex: 1,
+              explanation: 'La luz amarilla advierte que está a punto de encenderse la luz roja.',
+            },
+          ],
         },
         {
           id: 'l-3',
@@ -40,40 +73,30 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           description: 'Anticipa riesgos y mantén la distancia de seguridad.',
           status: 'active',
           xpReward: 75,
-          icon: 'car',
-        },
-        {
-          id: 'l-4',
-          title: 'Mecánica Básica',
-          description: 'Revisión de neumáticos, luces y fluidos.',
-          status: 'locked',
-          xpReward: 60,
-          icon: 'car',
-        },
-        {
-          id: 'l-5',
-          title: 'Simulacro Unidad 1',
-          description: 'Evaluación final para desbloquear la siguiente unidad.',
-          status: 'locked',
-          xpReward: 150,
-          icon: 'award',
+          icon: 'shield',
+          questions: [
+            {
+              id: 'q4',
+              prompt: '¿Cuál es la regla práctica para mantener una distancia segura con el vehículo de adelante?',
+              options: ['Regla de los 1 segundo', 'Regla de los 3 segundos', 'Ir lo más cerca posible'],
+              correctIndex: 1,
+              explanation: 'La regla de los 3 segundos te da tiempo suficiente para reaccionar y frenar.',
+            },
+            {
+              id: 'q5',
+              prompt: 'Si comienza a llover y la calzada está resbaladiza, ¿qué debes hacer?',
+              options: [
+                'Aumentar la distancia de seguimiento y reducir la velocidad.',
+                'Frenar bruscamente para probar el agarre.',
+                'Mantener la misma velocidad que en seco.',
+              ],
+              correctIndex: 0,
+              explanation: 'Con lluvia la distancia de frenado aumenta considerablemente.',
+            },
+          ],
         },
       ],
     },
-    {
-      id: 'unit-2',
-      title: 'Unidad 2: Señalización y Normas Básicas',
-      description: 'Domina las señales reglamentarias, preventivas e informativas.',
-      colorClass: 'bg-emerald-500',
-      levels: [],
-    },
-    {
-      id: 'unit-3',
-      title: 'Unidad 3: Señalización y Normas Básicas',
-      description: 'Domina las señales reglamentarias, preventivas e informativas.',
-      colorClass: 'bg-emerald-500',
-      levels: [],
-    }
   ],
   'Clase C': [
     {
@@ -89,14 +112,15 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           status: 'active',
           xpReward: 50,
           icon: 'shield',
-        },
-        {
-          id: 'lc-2',
-          title: 'Frenado de Emergencia',
-          description: 'Distribución de frenado delantero y trasero.',
-          status: 'locked',
-          xpReward: 80,
-          icon: 'car',
+          questions: [
+            {
+              id: 'qc1',
+              prompt: '¿Cuál es el elemento de seguridad obligatorio más importante al conducir motocicleta?',
+              options: ['Gafas oscuras', 'Casco certificado y bien abrochado', 'Rodilleras deportivas'],
+              correctIndex: 1,
+              explanation: 'El casco certificado reduce drásticamente el riesgo de lesiones craneales graves.',
+            },
+          ],
         },
       ],
     },
@@ -115,14 +139,15 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           status: 'active',
           xpReward: 60,
           icon: 'award',
-        },
-        {
-          id: 'la-2',
-          title: 'Puntos Ciegos',
-          description: 'Manejo seguro de vehículos de gran tamaño.',
-          status: 'locked',
-          xpReward: 70,
-          icon: 'shield',
+          questions: [
+            {
+              id: 'qa1',
+              prompt: '¿Qué factor reduce gravemente los reflejos de un conductor profesional?',
+              options: ['La fatiga y la falta de descanso', 'Usar el cinturón', 'Revisar los espejos'],
+              correctIndex: 0,
+              explanation: 'La somnolencia y fatiga son una de las principales causas de siniestros en ruta.',
+            },
+          ],
         },
       ],
     },
