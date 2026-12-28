@@ -9,7 +9,7 @@ import { Routes } from 'react-router-dom';
 import { Route } from 'react-router-dom';
 import { BrowserRouter } from 'react-router-dom';
 
-import Store from './pages/Store';
+import Store from './components/Store';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('aprender');
@@ -19,6 +19,7 @@ export function App() {
     setStats((prev) => ({ ...prev, currentCourse: course }));
   };
 
+  /*Instanciar el nivel */
   const handleStartLevel = (level: Level) => {
     // Aquí conectarías tu modal o vista de quiz/preguntas
     alert(`Iniciando nivel: ${level.title}\nRecompensa: +${level.xpReward} XP`);
@@ -33,7 +34,7 @@ export function App() {
         {/* 2. Contenido Central (Niveles) */}
       {/*Administración de Rutas*/}
       <Routes>
-            <Route path='/' element={ 
+            <Route path='' element={ 
               <LearningPath
                 units={UNITS_BY_COURSE[stats.currentCourse]}
                 onStartLevel={handleStartLevel}
@@ -42,7 +43,6 @@ export function App() {
             <Route path='/units' element={
                <UnitsPanel           
                 units={UNITS_BY_COURSE[stats.currentCourse]}
-                onStartLevel={handleStartLevel}
               />
             }/>
 
