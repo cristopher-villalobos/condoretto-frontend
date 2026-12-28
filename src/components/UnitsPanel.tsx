@@ -1,11 +1,10 @@
-import type { Unit, Level } from '../types/education';
+import type {Unit} from '../types/education';
 
 interface UnitsPanelProps {
   units: Unit[];
-  onStartLevel: (level: Level) => void;
 }
 
-export const UnitsPanel: React.FC<UnitsPanelProps> =  ({units, onStartLevel}) =>
+export const UnitsPanel: React.FC<UnitsPanelProps> =  ({units}) =>
 {
     return(
     <main className="flex-1 max-w-2xl mx-auto w-full px-4 py-8 pb-24">
