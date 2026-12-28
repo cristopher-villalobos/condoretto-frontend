@@ -5,6 +5,11 @@ import { RightPanel } from './components/RightPanel';
 import { INITIAL_USER_STATS, UNITS_BY_COURSE } from './data/mockData';
 import type { Level, LicenseClass, NavTab, UserStats } from './types/education';
 import { UnitsPanel } from './components/UnitsPanel';
+import { Routes } from 'react-router-dom';
+import { Route } from 'react-router-dom';
+import { BrowserRouter } from 'react-router-dom';
+
+import Store from './pages/Store';
 
 export function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('aprender');
@@ -55,18 +60,43 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
-      {/* 1. Sidebar Izquierdo */}
-      <Sidebar activeTab={activeTab} onSelectTab={setActiveTab} />
+    <BrowserRouter>
+      <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+        {/* 1. Sidebar Izquierdo */}
+        <Sidebar activeTab={activeTab} onSelectTab={setActiveTab} />
 
-      {/* 2. Contenido Central (Niveles) */}
+        {/* 2. Contenido Central (Niveles) */}
+      {/*Administración de Rutas*/}
+      <Routes>
+            <Route path='/' element={ 
+              <LearningPath
+                units={UNITS_BY_COURSE[stats.currentCourse]}
+                onStartLevel={handleStartLevel}
+              />
+            }/>
+            <Route path='/units' element={
+               <UnitsPanel           
+                units={UNITS_BY_COURSE[stats.currentCourse]}
+                onStartLevel={handleStartLevel}
+              />
+            }/>
 
-      {changeComponent(activeTab)}
+            <Route path="/store" element={
+              <Store/>
+            }/>
 
-      {/* 3. Panel Derecho (Vidas y Curso Actual) */}
-      <RightPanel stats={stats} onChangeCourse={handleCourseChange} />
-    </div>
+      </Routes>
+        {/* {changeComponent(activeTab)} */}
+
+        {/* 3. Panel Derecho (Vidas y Curso Actual) */}
+        <RightPanel stats={stats} onChangeCourse={handleCourseChange} />
+
+      </div>
+
+    </BrowserRouter>
+
   );
+
 }
 
 export default App;
