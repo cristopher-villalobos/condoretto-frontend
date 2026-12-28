@@ -24,41 +24,6 @@ export function App() {
     alert(`Iniciando nivel: ${level.title}\nRecompensa: +${level.xpReward} XP`);
   };
 
-  const changeComponent = (activeTab:NavTab) => {
-    switch (activeTab) {
-      case 'aprender':
-        return <LearningPath
-                units={UNITS_BY_COURSE[stats.currentCourse]}
-                onStartLevel={handleStartLevel}
-              />
-      case 'unidad':
-        return <UnitsPanel           
-                units={UNITS_BY_COURSE[stats.currentCourse]}
-                onStartLevel={handleStartLevel}
-              />
-      default:
-        return <main className="flex-1 flex items-center justify-center p-8 text-center">
-                <div className="bg-white border-2 border-slate-200 rounded-2xl p-8 max-w-md w-full">
-                  <h2 className="text-2xl font-extrabold text-slate-800 capitalize mb-2">
-                    {activeTab}
-                  </h2>
-                  <p className="text-slate-500 text-sm">
-                    Esta sección está en construcción para el MVP. Vuelve a{' '}
-                    <button
-                      onClick={() => setActiveTab('aprender')}
-                      className="text-emerald-600 font-bold underline"
-                    >
-                      Aprender
-                    </button>{' '}
-                    para continuar.
-                  </p>
-                </div>
-              </main>
-        
-    }
-
-  }
-
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
