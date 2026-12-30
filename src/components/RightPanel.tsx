@@ -1,5 +1,5 @@
 import React from 'react';
-import { Heart, Gauge, Gem, Car, Bike, Bus, CheckCircle2 } from 'lucide-react';
+import { Heart, Gauge, SteeringWheel, Car, Bike, Bus, CheckCircle2 } from 'lucide-react';
 import type { LicenseClass, UserStats } from '../types/education';
 
 
@@ -41,7 +41,7 @@ export const RightPanel: React.FC<RightPanelProps> = ({ stats, onChangeCourse })
         </div>
 
         <div className="flex items-center gap-1.5 font-extrabold text-sky-500" title="Puntos">
-          <Gem className="w-5 h-5 fill-sky-500" />
+          <SteeringWheel className="w-5 h-5 text-sky-500" />
           <span>{stats.coins}</span>
         </div>
 

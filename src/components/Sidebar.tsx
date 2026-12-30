@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Store, User, Settings, Origami, FileText} from 'lucide-react';
+import { BookOpen, Store, User, Settings, Origami, FileText, Section} from 'lucide-react';
 import type { NavTab } from '../types/education';
 import condoretto from 'C:\\Users\\Crist\\_PortafolioProjects\\Condoretto\\condoretto-mvp-gemini\\src\\assets\\condoretto-imgs\\condoretto-icon.png';
 import { NavLink } from 'react-router-dom';
@@ -9,12 +9,12 @@ interface SidebarProps {
   onSelectTab: (tab: NavTab) => void;
 }
 
-const NAV_ITEMS: { id: NavTab; label: string; icon: React.ReactNode, route:string}[] = [
-  { id: 'aprender', label: 'Aprender', icon: <BookOpen className="w-6 h-6" />, route: "/"},
-  { id:'unidad', label: 'Unidades', icon: <FileText className='w-6 h-6'/>, route: "/units"},
-  { id: 'tienda', label: 'Tienda', icon: <Store className="w-6 h-6" />, route: "/store" },
-  { id: 'perfil', label: 'Perfil', icon: <User className="w-6 h-6" />, route: "/profile" },
-  { id: 'ajustes', label: 'Ajustes', icon: <Settings className="w-6 h-6" />, route: "/settings" },
+const NAV_ITEMS: { id: NavTab; label: string; icon: React.ReactNode}[] = [
+  { id: 'aprender', label: 'Aprender', icon: <BookOpen className="w-6 h-6" />},
+  { id: 'unidad', label: 'Unidades', icon: <FileText className='w-6 h-6'/>},
+  { id: 'tienda', label: 'Tienda', icon: <Store className="w-6 h-6" />},
+  { id: 'perfil', label: 'Perfil', icon: <User className="w-6 h-6" />},
+  { id: 'ajustes', label: 'Ajustes', icon: <Settings className="w-6 h-6" />},
   
     
 ];
@@ -37,8 +37,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab }) => {
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
           return (
-            <NavLink
-              to={item.route}
+            <button
               key={item.id}
               onClick={() => onSelectTab(item.id)}
               className={`flex items-center gap-4 px-4 py-3 rounded-xl font-bold text-sm uppercase tracking-wider transition-all duration-150 ${
@@ -51,7 +50,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab, onSelectTab }) => {
                 {item.icon}
               </span>
               {item.label}
-            </NavLink>
+            </button>
           );
         })}
       </nav>
