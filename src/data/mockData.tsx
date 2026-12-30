@@ -28,6 +28,7 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           questions: [
             {
               id: 'q1',
+              type:'text',
               prompt: '¿Qué debes hacer frente a una señal de PARE?',
               options: [
                 'Reducir la velocidad y seguir si no vienen autos.',
@@ -39,11 +40,28 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
             },
             {
               id: 'q2',
+              type:'text',
               prompt: '¿Cuál es el límite de velocidad en zona urbana en Chile (si no hay otra señal)?',
               options: ['50 km/h', '60 km/h', '80 km/h'],
               correctIndex: 0,
               explanation: 'En zonas urbanas, la velocidad máxima permitida para vehículos livianos es de 50 km/h.',
             },
+            {
+              id: 'q3',
+              type:'text',
+              prompt: '¿Qué debe hacerse en caso de necesitar un remolque o grua en un vehiculo electrico?',
+              options: ['Seguir el procedimiento especifico para el vehiculo de combustion', 'Remolcarlo con las ruedas conectadas al motor tocando el piso, para recargar la bateria', 'Utilizar un remolque de tableta', 'Lo empujo por una pendiente para que el freno regenerativo recargue las baterias'],
+              correctIndex: 2,
+              explanation: 'Un remolque de tableta'
+            },
+            {
+              id: 'q4',
+              type:'img',
+              prompt: '¿Cual de estas piezas se encarga de frenar el vehiculo?',
+              options: ['https://tse3.mm.bing.net/th/id/OIP.4Y-NFpqMz-C6PMC4ct0VxwHaE4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', 'https://tse3.mm.bing.net/th/id/OIP.6MpqPQKqcWK8oggLQTHH-wHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3', 'https://tse2.mm.bing.net/th/id/OIP.yXabYaMFdu_nSd1A5FsBDwHaEr?r=0&rs=1&pid=ImgDetMain&o=7&rm=3'],
+              correctIndex: 0,
+              explanation: ''
+            }
           ],
         },
         {
@@ -56,6 +74,7 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           questions: [
             {
               id: 'q3',
+              type:'text',
               prompt: '¿Qué indica la luz amarilla fija del semáforo?',
               options: [
                 'Acelerar para alcanzar a cruzar.',
@@ -77,6 +96,7 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           questions: [
             {
               id: 'q4',
+              type:'text',
               prompt: '¿Cuál es la regla práctica para mantener una distancia segura con el vehículo de adelante?',
               options: ['Regla de los 1 segundo', 'Regla de los 3 segundos', 'Ir lo más cerca posible'],
               correctIndex: 1,
@@ -84,6 +104,7 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
             },
             {
               id: 'q5',
+              type:'text',
               prompt: 'Si comienza a llover y la calzada está resbaladiza, ¿qué debes hacer?',
               options: [
                 'Aumentar la distancia de seguimiento y reducir la velocidad.',
@@ -115,6 +136,7 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           questions: [
             {
               id: 'qc1',
+              type:'text',
               prompt: '¿Cuál es el elemento de seguridad obligatorio más importante al conducir motocicleta?',
               options: ['Gafas oscuras', 'Casco certificado y bien abrochado', 'Rodilleras deportivas'],
               correctIndex: 1,
@@ -142,6 +164,7 @@ export const UNITS_BY_COURSE: Record<LicenseClass, Unit[]> = {
           questions: [
             {
               id: 'qa1',
+              type:'text',
               prompt: '¿Qué factor reduce gravemente los reflejos de un conductor profesional?',
               options: ['La fatiga y la falta de descanso', 'Usar el cinturón', 'Revisar los espejos'],
               correctIndex: 0,

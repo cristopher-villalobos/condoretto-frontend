@@ -1,10 +1,13 @@
 export type LicenseClass = 'Clase B' | 'Clase C' | 'Clase A';
 export type NavTab = 'aprender' | 'tienda' | 'perfil' | 'ajustes' | 'unidad';
 export type LevelStatus = 'completed' | 'active' | 'locked';
+import React from "react";
 
 export interface Question {
   id: string;
   prompt: string;
+  //2 tipos en futuras updates, img y texto
+  type: string;
   options: string[];
   correctIndex: number;
   explanation: string;

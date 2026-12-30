@@ -10,7 +10,9 @@ import {
   Target,
   ArrowRight,
 } from 'lucide-react';
+
 import type { Level, LessonResult } from '../types/education';
+
 
 interface LessonPageProps {
   findLevelById: (id: string) => Level | undefined;
@@ -79,6 +81,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({
       setCorrectCount((prev) => prev + 1);
     } else {
       setAnswerState('wrong');
+      //Metodo para perder Vidas
       onLoseLife();
     }
   };
@@ -194,10 +197,10 @@ export const LessonPage: React.FC<LessonPageProps> = ({
           {currentQuestion.prompt}
         </h1>
 
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-4">
           {currentQuestion.options.map((option, idx) => {
-            const isSelected = selectedOption === idx;
-            const isDisabled = answerState !== 'idle';
+            const isSelected:boolean = selectedOption === idx;
+            const isDisabled:boolean = answerState !== 'idle';
 
             let optionStyle = 'border-slate-200 bg-white hover:bg-slate-50 text-slate-700';
             if (isSelected && answerState === 'idle') {
@@ -220,7 +223,8 @@ export const LessonPage: React.FC<LessonPageProps> = ({
                 <span className="w-7 h-7 rounded-lg border-2 border-current/30 flex items-center justify-center text-xs font-extrabold shrink-0">
                   {idx + 1}
                 </span>
-                <span>{option}</span>
+                
+                {currentQuestion.type === 'text' ? <span>{option}</span> : currentQuestion.type === 'img' && <img src={option} className='w-50'></img>}
               </button>
             );
           })}
